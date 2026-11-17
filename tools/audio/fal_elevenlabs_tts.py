@@ -114,7 +114,7 @@ class FalElevenLabsTTS(BaseTool):
             },
             "model_id": {
                 "type": "string",
-                "default": "eleven-v3",
+                "default": "eleven-v4",
                 "description": "eleven-v3, multilingual-v2, or turbo-v2.5",
             },
             "stability": {
