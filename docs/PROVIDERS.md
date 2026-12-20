@@ -1501,3 +1501,19 @@ A: For quality → ElevenLabs. For localization (50+ languages) → Google TTS. 
 
 **Q: Do I need all these providers?**
 A: No. Start with what you have. The selector pattern auto-routes to whatever's available. Missing a provider? The system falls through to the next one automatically.
+
+## Gemini text-helper migration (2026-12-20)
+
+The motion-graphics grounding helper, `locate.mjs auto`, uses
+`gemini-helium` for image-to-JSON object detection. It preserves image
+input and JSON output and omits the ignored temperature parameter. Flash Lite,
+image-generation, video and TTS model choices remain separate.
+
+The bundled ElevenLabs agent examples retain their provider-specific IDs:
+Hydrogen was not listed in the [native ElevenAgents model table](https://elevenlabs.io/docs/eleven-agents/customization/llm)
+as of 2026-11-13, and Helium has not been checked there. Verify native support or configure a supported custom LLM
+endpoint before changing those templates; replacing their IDs blindly would
+claim compatibility the provider has not documented.
+
+- [ ] Migrate the bundled ElevenLabs agent examples when native Helium support
+  is available or a compatible custom endpoint has been selected.
